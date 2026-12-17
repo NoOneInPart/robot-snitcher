@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robot Snitcher</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <h1>Robot Snitcher</h1>
+      </div>
+      <span id="engine-tag" class="engine-tag">loading...</span>
+    </header>
+
+    <label class="auto-neural-bar" for="auto-neural-toggle">
+      <span class="auto-neural-label">Always run neural analysis</span>
+      <span class="switch">
+        <input id="auto-neural-toggle" type="checkbox" class="switch-input" />
+        <span class="switch-slider" aria-hidden="true"></span>
+      </span>
+    </label>
+
+    <section id="empty-state" class="card empty-state">
+      <h2>Ready to analyze</h2>
+      <p>
+        Highlight any text on a webpage, right-click it, and choose
+        <strong>Check for robots</strong>.
+      </p>
+    </section>
+
+    <section id="result-view" class="result-view hidden">
+      <div class="card score-card">
+        <div class="score-row">
+          <h2 id="verdict-label">—</h2>
+          <div id="score-percent" class="score-percent">0%</div>
+        </div>
+
+        <div id="meter-track" class="meter-track" aria-hidden="true">
+          <div id="meter-fill" class="meter-fill"></div>
+          <div class="meter-wave"></div>
+        </div>
+
+        <p id="model-breakdown" class="model-breakdown hidden"></p>
+
+        <div class="meta-row">
+          <span id="word-count">0 words</span>
+          <span id="source-host" class="source-host"></span>
+        </div>
+
+        <div class="neural-actions">
+          <button id="neural-btn" type="button" class="neural-btn">Perform neural analysis</button>
+          <p id="neural-status" class="neural-status hidden"></p>
+        </div>
+
+        <p id="short-warning" class="warning hidden"></p>
+
+        <p id="disclaimer" class="disclaimer"></p>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">Top detected signals</h3>
+        <div id="signals-list" class="signals-list"></div>
+      </div>
+
+      <details id="snippet-card" class="card snippet-card">
+        <summary>Analyzed text</summary>
+        <div id="highlight-legend" class="highlight-legend hidden">
+          <span class="legend-item"><span class="legend-swatch legend-swatch--bow"></span>BoW</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--neural"></span>Neural</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--both"></span>Both</span>
+        </div>
+        <p id="snippet-preview" class="snippet-preview"></p>
+      </details>
+    </section>
+
+    <details class="card tester-card">
+      <summary>Or paste text here to test</summary>
+      <textarea
+        id="manual-input"
+        rows="4"
+        placeholder="Paste a post or paragraph..."
+      ></textarea>
+      <button id="manual-run-btn" type="button">Analyze pasted text</button>
+    </details>
+  </main>
+
+  <div id="hover-tooltip" class="hover-tooltip hidden" role="tooltip"></div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

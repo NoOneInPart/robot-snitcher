@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Raw datasets & downloaded model checkpoints (keep large binaries out of Git)
+data/*
+!data/.gitkeep
+*.joblib
+*.pkl
+*.onnx
+*.safetensors
+
+# Generated model weights & bundled vendor files inside extension
+extension/model/*.bin
+extension/model/*.json
+extension/model/*.gz
+extension/vendor/
+node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Packaged release zips
+dist/
+*.zip
+
+# Local wizard-boxer standalone experiment
+/wizard-boxer/
